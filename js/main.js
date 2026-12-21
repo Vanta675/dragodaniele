@@ -103,6 +103,10 @@
   var capitoli = $$(".capitolo");
   var tela = $("#tela");
   var ctx = tela.getContext("2d");
+  /* copia minuscola del fotogramma: ingrandita diventa lo sfondo sfocato sul telefono */
+  var sfoca = document.createElement("canvas"); sfoca.width = 32; sfoca.height = 18;
+  var sfocaCtx = sfoca.getContext("2d");
+  if (A.posizioneTelefono == null) A.posizioneTelefono = 0.64;
   var N = SEQ.totale;
   var cartella = window.matchMedia("(max-width: 860px)").matches ? "tel" : "pc";
   var img = new Array(N), pronto = new Array(N);
@@ -144,9 +148,23 @@
     var i = vicino(corrente);
     if (i < 0 || i === disegnato) return;
     var im = img[i], W = tela.width, H = tela.height;
-    var s = Math.max(W / im.naturalWidth, H / im.naturalHeight);
-    var w = im.naturalWidth * s, h = im.naturalHeight * s;
-    ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+    var iw = im.naturalWidth, ih = im.naturalHeight;
+    if (W / H < 0.9) {
+      /* telefono in verticale: scena intera a tutta larghezza (come sul computer),
+         sopra e sotto la stessa scena sfocata, cosi non restano bande vuote */
+      sfocaCtx.drawImage(im, 0, 0, sfoca.width, sfoca.height);
+      var sb = Math.max(W / iw, H / ih);
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(sfoca, (W - iw * sb) / 2, (H - ih * sb) / 2, iw * sb, ih * sb);
+      ctx.fillStyle = "rgba(15,29,54,.35)";
+      ctx.fillRect(0, 0, W, H);
+      var w = W, h = ih * W / iw;
+      var y = Math.min(H - h, Math.max(0, H * A.posizioneTelefono - h / 2));
+      ctx.drawImage(im, 0, y, w, h);
+    } else {
+      var s = Math.max(W / iw, H / ih);
+      ctx.drawImage(im, (W - iw * s) / 2, (H - ih * s) / 2, iw * s, ih * s);
+    }
     disegnato = i;
   }
   window.addEventListener("resize", misura);

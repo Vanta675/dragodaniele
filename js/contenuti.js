@@ -21,10 +21,11 @@ window.DRAGO = {
   /* ANIMAZIONE ALLO SCROLL
      I fotogrammi sono in assets/seq (creati con tools/estrai-fotogrammi.sh).
      capitoli: in quale punto dello scorrimento (0 = inizio, 1 = fine) compare ogni testo.
+     posizioneTelefono: altezza del centro della scena sul telefono (0 = in alto, 1 = in basso).
      sfondo: colore della pagina dietro ai fotogrammi, all'inizio e alla fine.
      etichette: compaiono nel capitolo del "balletto"; x e y = punto indicato
      sul fotogramma (0-1), tx e ty = dove sta la scritta. */
-  animazione: { lunghezza: 8, capitoli: [0, 0.12, 0.30, 0.47, 0.80], momentiChiari: [[0.36, 0.41, 0.48, 0.53]] },
+  animazione: { lunghezza: 8, posizioneTelefono: 0.64, capitoli: [0, 0.12, 0.30, 0.47, 0.80], momentiChiari: [[0.36, 0.41, 0.48, 0.53]] },
   etichette: [
     { testo: "Lenzuola",     x: 0.70, y: 0.30, tx: 0.58, ty: 0.20 },
     { testo: "Federe",       x: 0.82, y: 0.40, tx: 0.93, ty: 0.30 },
