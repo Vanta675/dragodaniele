@@ -13,7 +13,7 @@ window.DRAGO = {
     { nome: "Teli doccia e scendibagno", testo: "Teli doccia e scendibagno per il bagno della camera.", foto: "assets/img/prodotti/teli-doccia.webp", alt: "Teli doccia e scendibagno bianchi piegati in bagno" },
     { nome: "Accappatoi", testo: "Accappatoi per il comfort dei tuoi ospiti.", foto: "assets/img/prodotti/accappatoi.webp", alt: "Accappatoio bianco in spugna appeso in camera" },
     { nome: "Teli piscina", testo: "Teli per la piscina della tua struttura.", foto: "assets/img/prodotti/teli-piscina.webp", alt: "Teli piscina bianchi arrotolati a bordo piscina" },
-    { nome: "Top sheet", testo: "Top sheet per i letti delle tue camere.", foto: "assets/img/prodotti/top-sheet.webp", alt: "Top sheet bianchi a righe rasate piegati" },
+    { nome: "Top sheet", testo: "Top sheet per i letti delle tue camere.", foto: "assets/img/prodotti/top-sheet-volantino.webp", alt: "Top sheet bianchi a righe rasate piegati" },
     { nome: "Tovagliati e tovaglioli", testo: "Tovagliati e tovaglioli per la sala colazioni e il ristorante.", foto: "assets/img/prodotti/tovagliati.webp", alt: "Tavola apparecchiata con tovaglia e tovagliolo in lino" },
     { nome: "Coprimacchie", testo: "Coprimacchie e altri articoli disponibili su richiesta.", foto: "assets/img/prodotti/coprimacchie.webp", alt: "Coprimacchia in lino su una tovaglia bianca" }
   ],
